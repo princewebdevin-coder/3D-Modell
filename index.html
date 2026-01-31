@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Landing Page</title>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-aos="fade-up">
+
+  <!-- BLACK BASE -->
+  <div class="spline-bg-black"></div>
+
+  <!-- GRADIENT (NOW ABOVE BLACK) -->
+  <img class="image-gradient" src="gradient.png" alt="gradient">
+
+  <!-- BLUR -->
+  <div class="layer-blur"></div>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <header data-aos="fade-down">
+      <h1 class="logo">DEMO</h1>
+
+      <nav>
+        <a href="#">Company</a>
+        <a href="#">Features</a>
+        <a href="#">Resources</a>
+        <a href="#">Docs</a>
+      </nav>
+
+      <button class="btn-signin">SIGN IN</button>
+    </header>
+
+    <main>
+      <div class="content">
+
+        <div class="tag" data-aos="fade-right">INTRODUCING →</div>
+
+        <h1 data-aos="fade-up">
+          EMAIL FOR <br> DEVELOPERS
+        </h1>
+
+        <p class="description" data-aos="fade-up">
+          The best way to reach humans instead of spam folders,
+          delivering emails straight to developer inboxes.
+        </p>
+
+        <div class="buttons" data-aos="fade-up">
+          <a href="#" class="btn-get-started">Documentation ></a>
+          <a href="#" class="btn-signin-main">Get Started ></a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ROBOT (ABOVE GRADIENT) -->
+    <spline-viewer
+      class="robot-3D"
+      url="https://prod.spline.design/vAETv91RNFiaoZnA/scene.splinecode">
+    </spline-viewer>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.42/build/spline-viewer.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+  </script>
+
+</body>
+</html>

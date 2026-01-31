@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND LAYERS
+========================= */
+
+.spline-bg-black {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 0;
+}
+
+.image-gradient {
+  position: fixed;
+  inset: 0;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.layer-blur {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(60px);
+  background: rgba(0,0,0,0.3);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* =========================
+   ROBOT
+========================= */
+
+.robot-3D {
+  position: fixed;
+  top: 40%;
+  right: 0%;
+  width: 60%;
+  height: 120vh;
+  transform: translateY(-50%);
+  z-index: 3;
+  animation: robotGlow 4s ease-in-out infinite;
+}
+
+@keyframes robotGlow {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(122, 60, 255, 0));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 25px rgba(122, 60, 255, 0.35))
+      drop-shadow(0 0 60px rgba(122, 60, 255, 0.25));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgba(122, 60, 255, 0));
+  }
+}
+
+/* =========================
+   UI CONTAINER
+========================= */
+
+.container {
+  position: relative;
+  z-index: 5;
+  padding: 40px 80px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 32px;
+}
+
+nav a {
+  margin: 0 14px;
+  color: #ccc;
+  text-decoration: none;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+  margin-top: 120px;
+  max-width: 520px;
+}
+
+h1 {
+  font-size: 56px;
+  margin: 20px 0;
+}
+
+.description {
+  color: #aaa;
+  margin-bottom: 28px;
+}
+
+/* =========================
+   INTRO TAG
+========================= */
+
+.tag {
+  padding: 8px 20px;
+  border: 1px solid #7a3cff;
+  border-radius: 30px;
+  color: #7a3cff;
+  width: fit-content;
+  animation: introGlow 2.5s ease-in-out infinite;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* =========================
+   CLICK / FOCUS EFFECTS (NEW)
+========================= */
+
+/* Shared interactive behaviour */
+button,
+a.btn-get-started,
+a.btn-signin-main,
+.tag {
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* CLICK PRESS */
+button:active,
+a.btn-get-started:active,
+a.btn-signin-main:active,
+.tag:active {
+  transform: scale(0.96);
+}
+
+/* KEYBOARD FOCUS */
+button:focus-visible,
+a.btn-get-started:focus-visible,
+a.btn-signin-main:focus-visible,
+.tag:focus-visible {
+  box-shadow:
+    0 0 0 2px rgba(122, 60, 255, 0.9),
+    0 0 20px rgba(122, 60, 255, 0.6);
+}
+
+/* =========================
+   BUTTON STYLES
+========================= */
+
+/* HEADER SIGN IN */
+.btn-signin {
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #d9d9d9;
+  border: none;
+  color: #000;
+}
+
+/* DOCUMENTATION */
+.btn-get-started {
+  border: 1px solid #555;
+  padding: 12px 22px;
+  border-radius: 30px;
+  color: #ccc;
+  text-decoration: none;
+  animation: docGlow 3s ease-in-out infinite;
+}
+
+.btn-get-started:hover {
+  transform: translateY(-2px);
+}
+
+/* GET STARTED */
+.btn-signin-main {
+  background: #d9d9d9;
+  color: #000;
+  padding: 12px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  animation: startGlow 2.5s ease-in-out infinite;
+}
+
+.btn-signin-main:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   GLOW ANIMATIONS
+========================= */
+
+@keyframes introGlow {
+  0% { box-shadow: 0 0 0 rgba(122,60,255,0); }
+  50% {
+    box-shadow:
+      0 0 12px rgba(122,60,255,0.6),
+      0 0 24px rgba(122,60,255,0.4);
+  }
+  100% { box-shadow: 0 0 0 rgba(122,60,255,0); }
+}
+
+@keyframes docGlow {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% { box-shadow: 0 0 10px rgba(255,255,255,0.12); }
+  100% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+@keyframes startGlow {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% {
+    box-shadow:
+      0 0 14px rgba(255,255,255,0.45),
+      0 0 28px rgba(255,255,255,0.25);
+  }
+  100% { box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .robot-3D {
+    display: none;
+  }
+
+  .container {
+    padding: 30px;
+  }
+}
